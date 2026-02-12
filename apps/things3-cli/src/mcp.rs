@@ -436,6 +436,7 @@ impl From<std::io::Error> for McpError {
 pub struct Tool {
     pub name: String,
     pub description: String,
+    #[serde(rename = "inputSchema")]
     pub input_schema: Value,
 }
 
@@ -4333,7 +4334,7 @@ impl ThingsMcpServer {
                 let tools_result = self.list_tools().map_err(|e| {
                     things3_core::ThingsError::unknown(format!("Failed to list tools: {}", e))
                 })?;
-                json!(tools_result.tools)
+                json!(tools_result)
             }
             "tools/call" => {
                 let tool_name = params["name"]
@@ -4361,7 +4362,7 @@ impl ThingsMcpServer {
                 let resources_result = self.list_resources().map_err(|e| {
                     things3_core::ThingsError::unknown(format!("Failed to list resources: {}", e))
                 })?;
-                json!(resources_result.resources)
+                json!(resources_result)
             }
             "resources/read" => {
                 let uri = params["uri"]
@@ -4382,7 +4383,7 @@ impl ThingsMcpServer {
                 let prompts_result = self.list_prompts().map_err(|e| {
                     things3_core::ThingsError::unknown(format!("Failed to list prompts: {}", e))
                 })?;
-                json!(prompts_result.prompts)
+                json!(prompts_result)
             }
             "prompts/get" => {
                 let prompt_name = params["name"]
